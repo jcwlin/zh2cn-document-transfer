@@ -1,7 +1,7 @@
 @echo off
 REM 啟動腳本 (Windows)
 
-echo 繁體中文轉簡體中文文件轉換器
+echo 剪繁體中文轉換器
 echo ================================
 
 REM 檢查 Python 是否安裝

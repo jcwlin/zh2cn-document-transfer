@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-繁簡轉換引擎
-使用 opencc-python-reimplemented 進行繁簡轉換
+剪繁體中文轉換引擎
+使用 opencc-python-reimplemented 進行剪繁體中文轉換
 """
 
 import re
@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Union
 
 
 class ConversionEngine:
-    """繁簡轉換引擎"""
+    """剪繁體中文轉換引擎"""
     
     def __init__(self):
         self.converter = None

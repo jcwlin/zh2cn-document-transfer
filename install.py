@@ -61,7 +61,7 @@ def check_python_version():
 
 def main():
     """主函數"""
-    print("繁體中文轉簡體中文文件轉換器 - 安裝腳本")
+    print("剪繁體中文轉換器 - 安裝腳本")
     print("=" * 50)
     
     # 檢查 Python 版本

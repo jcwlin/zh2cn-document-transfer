@@ -20,6 +20,7 @@ from PyQt5.QtGui import QFont, QIcon, QPalette, QColor
 from file_handlers import FileHandlerFactory
 from conversion_engine import ConversionEngine
 from smart_naming import SmartNamingEngine
+from language_manager import language_manager
 from user_preferences import UserPreferenceManager
 
 
@@ -95,7 +96,7 @@ class MainWindow(QMainWindow):
         
     def init_ui(self):
         """初始化用戶介面"""
-        self.setWindowTitle("繁體中文轉簡體中文文件轉換器")
+        self.setWindowTitle(language_manager.get_text('window_title'))
         self.setGeometry(100, 100, 800, 600)
         
         # 創建菜單欄
@@ -147,7 +148,7 @@ class MainWindow(QMainWindow):
         main_layout = QVBoxLayout(central_widget)
         
         # 標題
-        title_label = QLabel("繁體中文轉簡體中文文件轉換器")
+        title_label = QLabel(language_manager.get_text('main_title'))
         title_label.setAlignment(Qt.AlignCenter)
         title_font = QFont()
         title_font.setPointSize(18)
@@ -156,14 +157,17 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(title_label)
         
         # 文件選擇區域
-        file_group = QGroupBox("文件選擇")
+        file_group = QGroupBox(language_manager.get_text('file_selection'))
+        file_group.setObjectName('file_group')
         file_layout = QGridLayout(file_group)
         
         # 輸入文件
-        self.input_label = QLabel("選擇要轉換的文件：")
-        self.input_path_label = QLabel("未選擇文件")
+        self.input_label = QLabel(language_manager.get_text('select_input_file') + "：")
+        self.input_label.setObjectName('input_label')
+        self.input_path_label = QLabel(language_manager.get_text('no_file_selected'))
         self.input_path_label.setStyleSheet("color: #666666; font-style: italic;")
-        self.input_button = QPushButton("選擇文件")
+        self.input_button = QPushButton(language_manager.get_text('select_input_file'))
+        self.input_button.setObjectName('input_button')
         self.input_button.clicked.connect(self.select_input_file)
         
         file_layout.addWidget(self.input_label, 0, 0)
@@ -171,10 +175,12 @@ class MainWindow(QMainWindow):
         file_layout.addWidget(self.input_button, 0, 2)
         
         # 輸出文件
-        self.output_label = QLabel("輸出文件位置：")
-        self.output_path_label = QLabel("未選擇輸出位置")
+        self.output_label = QLabel(language_manager.get_text('output_file_location'))
+        self.output_label.setObjectName('output_label')
+        self.output_path_label = QLabel(language_manager.get_text('no_output_selected'))
         self.output_path_label.setStyleSheet("color: #666666; font-style: italic;")
-        self.output_button = QPushButton("選擇輸出位置")
+        self.output_button = QPushButton(language_manager.get_text('select_output_location'))
+        self.output_button.setObjectName('output_button')
         self.output_button.clicked.connect(self.select_output_file)
         
         file_layout.addWidget(self.output_label, 1, 0)
@@ -184,11 +190,13 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(file_group)
         
         # 預覽區域
-        preview_group = QGroupBox("轉換預覽")
+        preview_group = QGroupBox(language_manager.get_text('conversion_preview'))
+        preview_group.setObjectName('preview_group')
         preview_layout = QVBoxLayout(preview_group)
         
         # 語言檢測結果
-        self.language_detection_label = QLabel("未檢測")
+        self.language_detection_label = QLabel(language_manager.get_text('language_not_detected'))
+        self.language_detection_label.setObjectName('language_detection_label')
         self.language_detection_label.setStyleSheet("color: #666666; font-style: italic;")
         preview_layout.addWidget(self.language_detection_label)
         
@@ -196,11 +204,12 @@ class MainWindow(QMainWindow):
         self.preview_text = QTextEdit()
         self.preview_text.setMaximumHeight(100)
         self.preview_text.setReadOnly(True)
-        self.preview_text.setPlaceholderText("選擇文件後將顯示轉換預覽...")
+        self.preview_text.setPlaceholderText(language_manager.get_text('preview_placeholder'))
         preview_layout.addWidget(self.preview_text)
         
         # 預覽按鈕
-        self.preview_button = QPushButton("預覽轉換")
+        self.preview_button = QPushButton(language_manager.get_text('preview_conversion'))
+        self.preview_button.setObjectName('preview_button')
         self.preview_button.clicked.connect(self.preview_conversion)
         self.preview_button.setEnabled(False)
         preview_layout.addWidget(self.preview_button)
@@ -208,32 +217,37 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(preview_group)
         
         # 轉換選項區域
-        options_group = QGroupBox("轉換選項")
+        options_group = QGroupBox(language_manager.get_text('conversion_options'))
+        options_group.setObjectName('conversion_options_group')
         options_layout = QGridLayout(options_group)
         
         # 文件類型
-        options_layout.addWidget(QLabel("文件類型："), 0, 0)
+        options_layout.addWidget(QLabel(language_manager.get_text('file_type_label')), 0, 0)
         self.file_type_combo = QComboBox()
-        self.file_type_combo.addItems(["自動檢測", "TXT", "DOC", "DOCX", "XLS", "XLSX", "PPT", "PPTX"])
+        self.file_type_combo.setObjectName('file_type_combo')
+        self.file_type_combo.addItems([language_manager.get_text('auto_detect'), "TXT", "DOC", "DOCX", "XLS", "XLSX", "PPT", "PPTX"])
         options_layout.addWidget(self.file_type_combo, 0, 1)
         
         # 轉換模式
-        options_layout.addWidget(QLabel("轉換模式："), 1, 0)
+        options_layout.addWidget(QLabel(language_manager.get_text('conversion_mode_label')), 1, 0)
         self.conversion_mode_combo = QComboBox()
-        self.conversion_mode_combo.addItems(["繁體轉簡體", "簡體轉繁體"])
+        self.conversion_mode_combo.setObjectName('conversion_mode_combo')
+        self.conversion_mode_combo.addItems([language_manager.get_text('traditional_to_simplified'), language_manager.get_text('simplified_to_traditional')])
         options_layout.addWidget(self.conversion_mode_combo, 1, 1)
         
         main_layout.addWidget(options_group)
         
         # 進度區域
-        progress_group = QGroupBox("轉換進度")
+        progress_group = QGroupBox(language_manager.get_text('conversion_progress'))
+        progress_group.setObjectName('conversion_progress_group')
         progress_layout = QVBoxLayout(progress_group)
         
         self.progress_bar = QProgressBar()
         self.progress_bar.setVisible(False)
         progress_layout.addWidget(self.progress_bar)
         
-        self.status_label = QLabel("準備就緒")
+        self.status_label = QLabel(language_manager.get_text('ready'))
+        self.status_label.setObjectName('status_label')
         self.status_label.setAlignment(Qt.AlignCenter)
         progress_layout.addWidget(self.status_label)
         
@@ -242,14 +256,17 @@ class MainWindow(QMainWindow):
         # 控制按鈕
         button_layout = QHBoxLayout()
         
-        self.convert_button = QPushButton("開始轉換")
+        self.convert_button = QPushButton(language_manager.get_text('start_conversion'))
+        self.convert_button.setObjectName('convert_button')
         self.convert_button.clicked.connect(self.start_conversion)
         self.convert_button.setEnabled(False)
         
-        self.clear_button = QPushButton("清除")
+        self.clear_button = QPushButton(language_manager.get_text('clear_selection'))
+        self.clear_button.setObjectName('clear_button')
         self.clear_button.clicked.connect(self.clear_selections)
         
-        self.exit_button = QPushButton("結束")
+        self.exit_button = QPushButton(language_manager.get_text('exit_application'))
+        self.exit_button.setObjectName('exit_button')
         self.exit_button.clicked.connect(self.close_application)
         self.exit_button.setStyleSheet("""
             QPushButton {
@@ -277,7 +294,8 @@ class MainWindow(QMainWindow):
         main_layout.addLayout(button_layout)
         
         # 日誌區域
-        log_group = QGroupBox("轉換日誌")
+        log_group = QGroupBox(language_manager.get_text('conversion_log'))
+        log_group.setObjectName('conversion_log_group')
         log_layout = QVBoxLayout(log_group)
         
         self.log_text = QTextEdit()
@@ -501,37 +519,166 @@ class MainWindow(QMainWindow):
         timestamp = datetime.now().strftime("%H:%M:%S")
         self.log_text.append(f"[{timestamp}] {message}")
     
+    def switch_language(self, language):
+        """切換介面語言"""
+        if language_manager.switch_language(language):
+            # 重新創建菜單欄
+            self.create_menu_bar()
+            
+            # 更新所有UI文字
+            self.update_ui_text()
+            
+            # 顯示切換成功消息
+            self.status_label.setText(language_manager.get_text('language_switched'))
+            
+            # 保存語言偏好
+            self.preference_manager.preferences['ui_preferences']['interface_language'] = language
+            self.preference_manager.save_preferences()
+    
+    def update_ui_text(self):
+        """更新所有UI文字"""
+        # 更新窗口標題
+        self.setWindowTitle(language_manager.get_text('window_title'))
+        
+        # 更新標題標籤
+        title_label = self.findChild(QLabel)
+        if title_label:
+            title_label.setText(language_manager.get_text('main_title'))
+        
+        # 更新所有按鈕和標籤的文字
+        # 這裡需要根據實際的UI元素來更新
+        # 由於UI元素較多，我們可以通過遍歷所有子控件來更新
+        self.update_all_widgets_text(self)
+    
+    def update_all_widgets_text(self, widget):
+        """遞歸更新所有控件的文字"""
+        for child in widget.findChildren(QWidget):
+            if isinstance(child, QPushButton):
+                # 根據按鈕的objectName來更新文字
+                if hasattr(child, 'objectName') and child.objectName():
+                    self.update_button_text(child)
+            elif isinstance(child, QLabel):
+                # 根據標籤的objectName來更新文字
+                if hasattr(child, 'objectName') and child.objectName():
+                    self.update_label_text(child)
+            elif isinstance(child, QGroupBox):
+                # 更新分組框標題
+                self.update_groupbox_text(child)
+            elif isinstance(child, QComboBox):
+                # 更新下拉框項目
+                self.update_combobox_text(child)
+    
+    def update_button_text(self, button):
+        """更新按鈕文字"""
+        button_name = button.objectName()
+        if button_name == 'input_button':
+            button.setText(language_manager.get_text('select_input_file'))
+        elif button_name == 'output_button':
+            button.setText(language_manager.get_text('select_output_file'))
+        elif button_name == 'preview_button':
+            button.setText(language_manager.get_text('preview_button'))
+        elif button_name == 'convert_button':
+            button.setText(language_manager.get_text('start_conversion'))
+        elif button_name == 'exit_button':
+            button.setText(language_manager.get_text('exit_application'))
+    
+    def update_label_text(self, label):
+        """更新標籤文字"""
+        label_name = label.objectName()
+        if label_name == 'input_label':
+            label.setText(language_manager.get_text('select_input_file') + "：")
+        elif label_name == 'output_label':
+            label.setText(language_manager.get_text('select_output_file') + "：")
+        elif label_name == 'language_detection_label':
+            label.setText(language_manager.get_text('language_detection'))
+    
+    def update_groupbox_text(self, groupbox):
+        """更新分組框標題"""
+        groupbox_name = groupbox.objectName()
+        if groupbox_name == 'file_group':
+            groupbox.setTitle(language_manager.get_text('file_selection'))
+        elif groupbox_name == 'conversion_mode_group':
+            groupbox.setTitle(language_manager.get_text('conversion_mode'))
+        elif groupbox_name == 'file_type_group':
+            groupbox.setTitle(language_manager.get_text('file_type'))
+        elif groupbox_name == 'preview_group':
+            groupbox.setTitle(language_manager.get_text('conversion_preview'))
+    
+    def update_combobox_text(self, combobox):
+        """更新下拉框項目"""
+        combobox_name = combobox.objectName()
+        if combobox_name == 'conversion_mode_combo':
+            # 更新轉換模式下拉框
+            current_text = combobox.currentText()
+            combobox.clear()
+            combobox.addItem(language_manager.get_text('traditional_to_simplified'))
+            combobox.addItem(language_manager.get_text('simplified_to_traditional'))
+            
+            # 恢復選擇
+            if '繁體' in current_text or 'Traditional' in current_text:
+                combobox.setCurrentText(language_manager.get_text('traditional_to_simplified'))
+            else:
+                combobox.setCurrentText(language_manager.get_text('simplified_to_traditional'))
+        
+        elif combobox_name == 'file_type_combo':
+            # 更新文件類型下拉框
+            current_text = combobox.currentText()
+            combobox.clear()
+            combobox.addItem(language_manager.get_text('txt'))
+            combobox.addItem(language_manager.get_text('docx'))
+            combobox.addItem(language_manager.get_text('xlsx'))
+            combobox.addItem(language_manager.get_text('pptx'))
+            combobox.addItem(language_manager.get_text('doc'))
+            combobox.addItem(language_manager.get_text('xls'))
+            combobox.addItem(language_manager.get_text('ppt'))
+            
+            # 恢復選擇
+            combobox.setCurrentText(current_text)
+
     def create_menu_bar(self):
         """創建菜單欄"""
         menubar = self.menuBar()
         
         # 文件菜單
-        file_menu = menubar.addMenu('文件')
+        file_menu = menubar.addMenu(language_manager.get_text('file_menu'))
         
         # 最近文件子菜單
-        recent_menu = file_menu.addMenu('最近文件')
+        recent_menu = file_menu.addMenu(language_manager.get_text('recent_files'))
         self.update_recent_files_menu(recent_menu)
         
         file_menu.addSeparator()
         
         # 清除歷史
-        clear_history_action = file_menu.addAction('清除歷史記錄')
+        clear_history_action = file_menu.addAction(language_manager.get_text('clear_history'))
         clear_history_action.triggered.connect(self.clear_conversion_history)
         
         # 設置菜單
-        settings_menu = menubar.addMenu('設置')
+        settings_menu = menubar.addMenu(language_manager.get_text('settings_menu'))
+        
+        # 語言切換子菜單
+        language_menu = settings_menu.addMenu(language_manager.get_text('language_settings'))
+        
+        # 繁體中文
+        traditional_action = language_menu.addAction(language_manager.get_text('traditional_chinese'))
+        traditional_action.triggered.connect(lambda: self.switch_language('traditional'))
+        
+        # 簡體中文
+        simplified_action = language_menu.addAction(language_manager.get_text('simplified_chinese'))
+        simplified_action.triggered.connect(lambda: self.switch_language('simplified'))
+        
+        settings_menu.addSeparator()
         
         # 偏好設置
-        preferences_action = settings_menu.addAction('偏好設置')
+        preferences_action = settings_menu.addAction(language_manager.get_text('preferences'))
         preferences_action.triggered.connect(self.show_preferences_dialog)
         
         # 使用統計
-        stats_action = settings_menu.addAction('使用統計')
+        stats_action = settings_menu.addAction(language_manager.get_text('usage_statistics'))
         stats_action.triggered.connect(self.show_usage_statistics)
         
         # 幫助菜單
-        help_menu = menubar.addMenu('幫助')
-        about_action = help_menu.addAction('關於')
+        help_menu = menubar.addMenu(language_manager.get_text('help_menu'))
+        about_action = help_menu.addAction(language_manager.get_text('about'))
         about_action.triggered.connect(self.show_about)
     
     def generate_smart_output_name(self):
@@ -600,10 +747,119 @@ class MainWindow(QMainWindow):
     def get_file_sample(self, max_chars=500):
         """獲取文件樣本"""
         try:
-            with open(self.input_file_path, 'r', encoding='utf-8', errors='ignore') as f:
-                return f.read(max_chars)
-        except Exception:
-            return ""
+            # 根據文件類型使用不同的處理方式
+            file_ext = os.path.splitext(self.input_file_path)[1].lower()
+            
+            if file_ext == '.txt':
+                # 純文本文件
+                with open(self.input_file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                    return f.read(max_chars)
+            
+            elif file_ext == '.docx':
+                # DOCX 文件
+                from docx import Document
+                doc = Document(self.input_file_path)
+                text_content = []
+                
+                # 提取段落文本
+                for paragraph in doc.paragraphs[:5]:  # 只取前5個段落
+                    if paragraph.text.strip():
+                        text_content.append(paragraph.text.strip())
+                
+                # 提取表格文本
+                for table in doc.tables[:2]:  # 只取前2個表格
+                    for row in table.rows[:3]:  # 只取前3行
+                        row_text = []
+                        for cell in row.cells:
+                            if cell.text.strip():
+                                row_text.append(cell.text.strip())
+                        if row_text:
+                            text_content.append(" | ".join(row_text))
+                
+                return " ".join(text_content)[:max_chars]
+            
+            elif file_ext == '.xlsx':
+                # XLSX 文件
+                from openpyxl import load_workbook
+                wb = load_workbook(self.input_file_path, read_only=True)
+                text_content = []
+                
+                # 只處理第一個工作表
+                if wb.sheetnames:
+                    ws = wb[wb.sheetnames[0]]
+                    for row in ws.iter_rows(max_row=10):  # 只取前10行
+                        row_text = []
+                        for cell in row:
+                            if cell.value is not None and isinstance(cell.value, str):
+                                row_text.append(str(cell.value))
+                        if row_text:
+                            text_content.append(" | ".join(row_text))
+                
+                return " ".join(text_content)[:max_chars]
+            
+            elif file_ext == '.pptx':
+                # PPTX 文件
+                try:
+                    from pptx import Presentation
+                    prs = Presentation(self.input_file_path)
+                    text_content = []
+                    
+                    # 只處理前3張幻燈片
+                    for slide in prs.slides[:3]:
+                        for shape in slide.shapes:
+                            try:
+                                if hasattr(shape, 'text') and shape.text.strip():
+                                    text_content.append(shape.text.strip())
+                                elif hasattr(shape, 'text_frame'):
+                                    for paragraph in shape.text_frame.paragraphs:
+                                        if paragraph.text.strip():
+                                            text_content.append(paragraph.text.strip())
+                            except Exception:
+                                # 跳過有問題的形狀
+                                continue
+                    
+                    return " ".join(text_content)[:max_chars]
+                except Exception as e:
+                    return f"PPTX 文件預覽失敗：{str(e)}"
+            
+            elif file_ext == '.doc':
+                # DOC 文件（舊格式）
+                return "DOC 文件預覽功能有限，建議使用 DOCX 格式"
+            
+            elif file_ext == '.xls':
+                # XLS 文件（舊格式）
+                try:
+                    import xlrd
+                    wb = xlrd.open_workbook(self.input_file_path)
+                    text_content = []
+                    
+                    # 只處理第一個工作表
+                    if wb.sheet_names():
+                        sheet = wb.sheet_by_index(0)
+                        for row_idx in range(min(10, sheet.nrows)):  # 只取前10行
+                            row_text = []
+                            for col_idx in range(min(5, sheet.ncols)):  # 只取前5列
+                                cell_value = sheet.cell_value(row_idx, col_idx)
+                                if cell_value:
+                                    row_text.append(str(cell_value))
+                            if row_text:
+                                text_content.append(" | ".join(row_text))
+                    
+                    return " ".join(text_content)[:max_chars]
+                except ImportError:
+                    return "XLS 文件預覽需要 xlrd 庫"
+            
+            elif file_ext == '.ppt':
+                # PPT 文件（舊格式）
+                return "PPT 文件預覽功能有限，建議使用 PPTX 格式"
+            
+            else:
+                # 其他格式，嘗試以文本方式讀取
+                with open(self.input_file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                    return f.read(max_chars)
+                    
+        except Exception as e:
+            return f"讀取文件失敗：{str(e)}"
     
     def update_recent_files_menu(self, menu):
         """更新最近文件菜單"""

@@ -1,4 +1,4 @@
-# ZH2CN Document Converter | 繁簡轉換工具
+# 剪繁體中文轉換器 | ZH2CN Document Converter
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
 [![PyQt5](https://img.shields.io/badge/PyQt5-5.15+-green.svg)](https://pypi.org/project/PyQt5/)
